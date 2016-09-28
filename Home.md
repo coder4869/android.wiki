@@ -1,3 +1,3 @@
 Welcome to the android wiki!
 
-1.[Development Environment Configuring] (https://github.com/coder4869/android/wiki/Dev-Env-Config)
+1.[Development Environment Building] (https://github.com/coder4869/android/wiki/Dev-Env-Config)
