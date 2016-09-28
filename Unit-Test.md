@@ -1,7 +1,7 @@
 Android单元测试配置步骤：
 * 在AndroidManifest.xml中添加如下配置：
 ```
-    </application>
+    <application>
         //...
         <!-- used for android testing cases -->
         <uses-library android:name="android.test.runner" />
