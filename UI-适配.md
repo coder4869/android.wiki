@@ -14,6 +14,6 @@ UI适配影响因素:屏幕尺寸（屏幕的像素宽度及像素高度）和�
 * 资源包：drawable-ldpi, drawable-mdpi, drawable-hdpi, drawable-xhdpi, drawable-xxhdpi
 * 分辨率与dpi举例："HVGA -- mdpi"，"WVGA -- hdpi "，"FWVGA -- hdpi "，"QHD -- hdpi "，"720P -- xhdpi"，"1080P -- xxhdpi "
 
-在资源目录后面加上上面的限定就能为资源指定特定的适用平台，如：命名资源文件夹（res下）为layout-w1024dp-h768dp-240dpi，表示针对屏幕宽度为1024dp，高度为768dp，屏幕密度为240dpi的情况。而layout-xlarge-mdpi表示针对xlarge和mdpi范围内的情况，相对比较粗略。[示例] (https://github.com/coder4869/android/blob/master/2.1Android%E5%B0%BA%E5%AF%B8%E7%B2%97%E7%95%A5%E9%80%82%E9%85%8D.jpg)
+在资源目录后面加上上面的限定就能为资源指定特定的适用平台，如：命名资源文件夹（res下）为layout-w1280dp-h480dp-240dpi，表示针对屏幕宽度为1024dp，高度为768dp，屏幕密度为240dpi的情况（即1920px*720px, hdpi），屏幕宽/高必须以dp为单位。而layout-xlarge-mdpi表示针对xlarge和mdpi范围内的情况，相对比较粗略。[示例] (https://github.com/coder4869/android/blob/master/2.1Android%E5%B0%BA%E5%AF%B8%E7%B2%97%E7%95%A5%E9%80%82%E9%85%8D.jpg)
 
 ### 3.Android横/竖屏适配
