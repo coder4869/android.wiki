@@ -8,4 +8,4 @@ Welcome to the android wiki!
 
 3.[常见对象的生命周期](https://github.com/coder4869/android/wiki/Life-Cycle)
 
-4.[单元测试配置]
+4.[单元测试配置] (https://github.com/coder4869/android/wiki/Unit-Test)
