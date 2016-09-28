@@ -7,9 +7,11 @@ UI适配影响因素:屏幕尺寸（屏幕的像素宽度及像素高度）和�
 * dp：长度单位，与具体屏幕密度无关，显示的时候根据具体平台屏幕密度的不同最终转换为相应的像素长度，具体转换规则是: 1dp = （目标屏幕密度/标准密度）*px,标准密度为160dpi，例如，1dp长度在密度为160dpi的平台表示一个像素的长度，而在240dpi的平台则表示1.5个像素的长度
 * 屏幕尺寸：屏幕的大小，通常用屏幕对角线的长度表示
 
-#### 2.Android适配原则
+#### 2.Android尺寸适配
 * 优先选择满足本平台限定的资源，再找最接近条件的，再找默认（即不加限定），通过选择适合当前平台的资源来完成不同平台的适配。
 * 屏幕尺寸：small, normal, large, xlarge, xxlarge 对应表示：小(>=426dp*320dp)，中(>=470dp*320dp)，大(>=640dp*480dp)，超大(>=960dp*720dp)，超超大屏
 * 屏幕密度：ldpi, mdpi, hdpi, xhdpi, xxhdpi 对应标准值：120dpi，160dpi，240dpi，320dpi，480dpi
 * 资源包：drawable-ldpi, drawable-mdpi, drawable-hdpi, drawable-xhdpi, drawable-xxhdpi
 * 分辨率与dpi举例："HVGA -- mdpi"，"WVGA -- hdpi "，"FWVGA -- hdpi "，"QHD -- hdpi "，"720P -- xhdpi"，"1080P -- xxhdpi "
+
+#### 3.Android横/竖屏适配
