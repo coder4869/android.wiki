@@ -9,5 +9,5 @@ UI适配影响因素:屏幕尺寸（屏幕的像素宽度及像素高度）和�
 
 #### 2.Android适配原则
 * 优先选择满足本平台限定的资源，再找最接近条件的，再找默认（即不加限定），通过选择适合当前平台的资源来完成不同平台的适配。
-*　屏幕尺寸分为：small, normal, large, xlarge 分别表示小，中，大，超大屏
-*　屏幕密度分为：ldpi, mdpi, hdpi, xhdpi，它们的标准值分别是：120dpi，160dpi，240dpi，320dpi
+* 屏幕尺寸：small, normal, large, xlarge 对应表示：小，中，大，超大屏
+* 屏幕密度：ldpi, mdpi, hdpi, xhdpi，对应标准值：120dpi，160dpi，240dpi，320dpi
