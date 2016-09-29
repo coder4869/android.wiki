@@ -28,26 +28,26 @@ UI适配影响因素:屏幕尺寸（屏幕的像素宽度及像素高度）和�
 ***
 ### 5.常见分辨率dpi计算结果
 [1]. 1024*768 - 1638400 - 1280px
-7inch - 183dpi
-10inch - 128dpi
-12inch - 107dpi
+7inch - 183dpi; 
+10inch - 128dpi; 
+12inch - 107dpi; 
 
-[2]. 1920*1200 - 5126400 - 2264px
-7inch - 323dpi
-10inch - 226dpi
-12inch - 189dpi
+[2]. 1920*1200 - 5126400 - 2264px; 
+7inch - 323dpi; 
+10inch - 226dpi; 
+12inch - 189dpi; 
 
-[3]. 1920*1080 - 4852800 - 2203px
-7inch - 315dpi
-10inch - 220dpi
-12inch - 184dpi
+[3]. 1920*1080 - 4852800 - 2203px; 
+7inch - 315dpi; 
+10inch - 220dpi; 
+12inch - 184dpi; 
 
-[4]. 1280*800 - 2278400 - 1510px
-7inch - 216dpi
-10inch - 151dpi
-12inch - 126dpi
+[4]. 1280*800 - 2278400 - 1510px; 
+7inch - 216dpi; 
+10inch - 151dpi; 
+12inch - 126dpi; 
 
-[5]. 1280*720 - 2156800 - 1469px
-7inch - 210dpi
-10inch - 147dpi
-12inch - 123dpi
+[5]. 1280*720 - 2156800 - 1469px; 
+7inch - 210dpi; 
+10inch - 147dpi; 
+12inch - 123dpi; 
