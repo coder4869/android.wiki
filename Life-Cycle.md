@@ -23,7 +23,7 @@ B、Activities 可以在任何时候被一个具有相同IntentFilter 的新的A
 
 > **[2]. BroadcastReceiver(广播接收器)**
 > - 可以用其接收与与响应特定消息，类似于iOS的通知消息。无用户界面，可调用Activity/Service响应消息或者用NotificationManager通知用户。通知吸引的方式有：闪动背灯、震动、播放声音、在状态栏加持久图标(方便用户打开消息，常用)等。
-> - 广播类型:
+: 广播类型:
 
 普通广播，通过Context.sendBroadcast(Intent mIntent)发送
 
