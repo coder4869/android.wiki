@@ -69,7 +69,7 @@ B、Activities 可以在任何时候被一个具有相同IntentFilter 的新的A
 使用bindService()启动的服务与调用者绑定,只要调用者关闭服务就终止,使用此方法启动时,服务首次启动系统先调用服务的onCreate()-->onBind(),如果服务已经启动再次调用不会再触发这2个方法,调用者退出时系统会调用服务的onUnbind()-->onDestory(),想主动解除绑定可使用Context.unbindService(),系统依次调用onUnbind()-->onDestory();
 
 
-**[4]. Content Provider内容提供者 **
+**[4]. Content Provider内容提供者**
 
 用于将一个应用程序A的指定数据集提供给其他应用程序B，应用B可通过ContentResolver类(见ContentProviderAccessApp例子)从内容提供者中获取或存入数据。(相当于在应用外包了一层壳)适用于多应用程序间共享数据的场景。例如，访问通讯录数据，将其存储在一个内容提供者中。优点是：统一数据访问方式。
 
