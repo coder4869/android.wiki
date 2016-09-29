@@ -21,10 +21,10 @@ A、Activities 能够重复利用从其它组件中以Intent的形式产生的�
 B、Activities 可以在任何时候被一个具有相同IntentFilter 的新的Activity 取代。
 ```
 
-> **[2]. BroadcastReceiver(广播接收器)**
+**[2]. BroadcastReceiver(广播接收器)**
 > - 可以用其接收与与响应特定消息，类似于iOS的通知消息。无用户界面，可调用Activity/Service响应消息或者用NotificationManager通知用户。通知吸引的方式有：闪动背灯、震动、播放声音、在状态栏加持久图标(方便用户打开消息，常用)等。
 > - 广播类型:
-:   普通广播，通过Context.sendBroadcast(Intent mIntent)发送
+> 普通广播，通过Context.sendBroadcast(Intent mIntent)发送
 :   有序广播，通过Context.sendOrderedBroadcast(intent, level)发送的，level是广播级别（可在intentfilter中将priority设为2147483647获取最高优先级），取值 -1000 ~ 1000 , 值越大则优先级越高；广播接收优先级由高到低，同级顺序随机。同级或高级的收到广播后可通过abortBroadcast()方法截断广播，屏蔽其他接收者。
 :   异步广播，通过Context.sendStickyBroadcast(Intent mIntent)发送，还有sendStickyOrderedBroadcast(intent, resultReceiver, scheduler, initialCode, initialData, initialExtras)方法，该方法具有有序广播的特性也有异步广播的特性；发送异步广播要： <uses-permission android:name="android.permission.BROADCAST_STICKY" />权限，接收并处理完Intent后，广播依然存在，直到主动调用removeStickyBroadcast(mIntent)关闭它
 
