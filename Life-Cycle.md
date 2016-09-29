@@ -20,4 +20,4 @@
 A、Activities 能够重复利用从其它组件中以Intent的形式产生的一个请求；
 B、Activities 可以在任何时候被一个具有相同IntentFilter 的新的Activity 取代。
 ```
-AndroidManifest文件中含有如下过滤器的Activity组件为默认启动类当程序启动时系统自动调用它
+
