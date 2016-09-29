@@ -40,7 +40,7 @@ B、Activities 可以在任何时候被一个具有相同IntentFilter 的新的A
 　　<intent-filter android:priority = "2147483647" > <!--最高优先级-->
 　　　　<action android:name="android.provider.Telephony.SMS_RECEIVED" />
 　　</intent-filter>
-</receiver >
+</receiver>
 动态注册（一般在Activity可交互时onResume()内注册BroadcastReceiver）：
    IntentFilter intentFilter=new IntentFilter("android.provider.Telephony.SMS_RECEIVED");
    registerReceiver(mBatteryInfoReceiver ,intentFilter);
@@ -52,3 +52,24 @@ B、Activities 可以在任何时候被一个具有相同IntentFilter 的新的A
 > 1.生命周期只有十秒左右，在 onReceive() 内执行超过10s的任务，会报错ANR(Application No Response)。对于耗时的任务,可通过发送 Intent 给 Service, 由Service 来完成。此时禁止使用子线程，因为 BroadcastReceiver 的生命周期很短,若接收器在子线程结束前结束，BroadcastReceiver 的所在进程很容易在系统需要内存时被优先杀死, 因为它属于空进程 (没有任何活动组件的进程)。如果它的宿主进程被杀死, 那么正在工作的子线程也会被杀死，因此此时采用子线程不可靠。
 
 > 2.动态注册广播接收器会随对应Activity的关闭而失效。静态注册不存在此情况，无论app本身是否启动，只要设备开启，广播接收器就开着。系统常见广播Intent, 如开机启动、电池电量变化、时间改变等广播
+
+
+**[3]. Service 服务**
+
+一个Service 是一段长生命周期的，没有用户界面的程序，可以用来开发如监控类程序、音频的后台播放类程序。
+在音频播放器中，可以用Context.startService()启动一个service，保持音频后台播放。同时，系统将保持该service 一直执行，直到其运行结束。也可以用Context.bindService()连接到一个service 上（若此service尚未运行，则启动它）。连接一个service之后，便可通过service的接口与它通讯。如音频播放器的暂停、重播等。
+
+操作步骤：
+> 1. 继承service类
+> 2. 在AndroidManifast.xml的<application>节点添加配置：<service name=".SMSService"/>
+> 3. 通过Contex.startService()或Contex.bindService()启动服务
+
+通过startService()方法启动的服务与调用者无关，即调用者关闭，服务仍可运行，除非用Context.stopService()终止服务，此时系统会调用onDestory()。用此方法启动时，服务首次启动系统先调用服务的onCreate()-->onStart()，若服务已启动再次调用只会触发onStart()方法
+
+使用bindService()启动的服务与调用者绑定,只要调用者关闭服务就终止,使用此方法启动时,服务首次启动系统先调用服务的onCreate()-->onBind(),如果服务已经启动再次调用不会再触发这2个方法,调用者退出时系统会调用服务的onUnbind()-->onDestory(),想主动解除绑定可使用Context.unbindService(),系统依次调用onUnbind()-->onDestory();
+
+
+**[4]. Content Provider内容提供者 **
+
+用于将一个应用程序A的指定数据集提供给其他应用程序B，应用B可通过ContentResolver类(见ContentProviderAccessApp例子)从内容提供者中获取或存入数据。(相当于在应用外包了一层壳)适用于多应用程序间共享数据的场景。例如，访问通讯录数据，将其存储在一个内容提供者中。优点是：统一数据访问方式。
+
