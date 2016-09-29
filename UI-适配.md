@@ -13,8 +13,8 @@ UI适配影响因素:屏幕尺寸（屏幕的像素宽度及像素高度）和�
 * 优先选择满足本平台限定的资源，再找最接近条件的，再找默认（即不加限定），通过选择适合当前平台的资源来完成不同平台的适配。
 * 屏幕尺寸：small, normal, large, xlarge, xxlarge 对应表示：小(>=426dpx320dp)，中(>=470dpx320dp)，大(>=640dpx480dp)，超大(>=960dpx720dp)，超超大屏
 * 屏幕密度：ldpi, mdpi, hdpi, xhdpi, xxhdpi 对应标准值：120dpi，160dpi，240dpi，320dpi，480dpi
-***
 
+***
 ### 3.Android分辨率适配
 * 资源包：drawable-ldpi, drawable-mdpi, drawable-hdpi, drawable-xhdpi, drawable-xxhdpi。系统会根据机器的分辨率来分别到这几个文件夹里面去找对应不同density的图片。
 * 分辨率与dpi举例："HVGA -- mdpi"(320*480)，"WVGA -- hdpi"(480*800)，"FWVGA -- hdpi"(480*854)，"QHD -- hdpi"，"720P -- xhdpi"，"1080P -- xxhdpi "
