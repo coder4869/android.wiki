@@ -29,9 +29,25 @@ B、Activities 可以在任何时候被一个具有相同IntentFilter 的新的A
 
 有序广播，通过Context.sendOrderedBroadcast(intent, level)发送的，level是广播级别（可在intentfilter中将priority设为2147483647获取最高优先级），取值 -1000 ~ 1000 , 值越大则优先级越高；广播接收优先级由高到低，同级顺序随机。同级或高级的收到广播后可通过abortBroadcast()方法截断广播，屏蔽其他接收者。
 
-异步广播，通过Context.sendStickyBroadcast(Intent mIntent)发送，还有sendStickyOrderedBroadcast(intent, resultReceiver, scheduler,  initialCode, initialData, initialExtras)方法，该方法具有有序广播的特性也有异步广播的特性；发送异步广播要： <uses-permission android:name="android.permission.BROADCAST_STICKY" />权限，接收并处理完Intent后，广播依然存在，直到你调用removeStickyBroadcast(mIntent)主动把它去掉
+异步广播，通过Context.sendStickyBroadcast(Intent mIntent)发送，还有sendStickyOrderedBroadcast(intent, resultReceiver, scheduler, initialCode, initialData, initialExtras)方法，该方法具有有序广播的特性也有异步广播的特性；发送异步广播要： <uses-permission android:name="android.permission.BROADCAST_STICKY" />权限，接收并处理完Intent后，广播依然存在，直到主动调用removeStickyBroadcast(mIntent)关闭它
 
-注意：发送广播时的intent参数与Contex.startActivity()启动起来的Intent不同,前者可以被多个订阅它的广播接收器调用,后者只能被一个(Activity或service)调用
+注意：发送广播时的intent参数与Contex.startActivity()启动起来的Intent不同, 前者可以被多个订阅它的广播接收器调用,后者只能被一个(Activity或service)调用
 
-监听广播Intent步骤:
+> - 监听广播Intent步骤:
 
+1> 创建BroadCastReceiver的子类, 重写onReceive()方法, 广播接收器仅在它执行这个方法时处于活跃状态。当onReceive()返回后，它即为失活状态, 注意:为了保证用户交互过程的流畅, 一些费时的操作要放到线程里, 如类名SMSBroadcastReceiver
+
+2> 注册该广播接收者(有两种方法：程序动态注册和AndroidManifest文件中进行静态注册（系统中注册）)
+```
+静态注册：
+<receiver android:name=".SMSBroadcastReceiver" >
+　　<intent-filter android:priority = "2147483647" > <!--最高优先级-->
+　　　　<action android:name="android.provider.Telephony.SMS_RECEIVED" />
+　　</intent-filter>
+</receiver >
+动态注册（一般在Activity可交互时onResume()内注册BroadcastReceiver）：
+    IntentFilter intentFilter=new IntentFilter("android.provider.Telephony.SMS_RECEIVED");
+    registerReceiver(mBatteryInfoReceiver ,intentFilter);
+//反注册
+    unregisterReceiver(receiver);
+```
