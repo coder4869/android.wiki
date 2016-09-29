@@ -1,5 +1,6 @@
 * [四大基本组件](http://www.cnblogs.com/bravestarrhu/archive/2012/05/02/2479461.html) (Activity, Service, Content Provider, BroadcastReceiver)
 
+## 1.基础知识
 **[1]. Activity**
 > - 通常与屏幕一对一，处理用户交互事务。Activity之间通过Intent进行通信。在Intent的描述结构中，有两个最重要的部分：动作和对应数据。
 典型动作类型：MAIN（activity的门户）、VIEW、PICK、EDIT 等。对应数据以URI形式表示，如：要查看一个人的联系方式，需要创建一个动作类型为VIEW 的intent，以及一个表示这个人的URI。
@@ -42,10 +43,10 @@ B、Activities 可以在任何时候被一个具有相同IntentFilter 的新的A
 　　</intent-filter>
 </receiver>
 动态注册（一般在Activity可交互时onResume()内注册BroadcastReceiver）：
-   IntentFilter intentFilter=new IntentFilter("android.provider.Telephony.SMS_RECEIVED");
-   registerReceiver(mBatteryInfoReceiver ,intentFilter);
+IntentFilter intentFilter=new IntentFilter("android.provider.Telephony.SMS_RECEIVED");
+registerReceiver(mBatteryInfoReceiver ,intentFilter);
 //反注册
-   unregisterReceiver(receiver);
+unregisterReceiver(receiver);
 ```
 
 注意：
@@ -74,4 +75,52 @@ B、Activities 可以在任何时候被一个具有相同IntentFilter 的新的A
 用于将一个应用程序A的指定数据集提供给其他应用程序B，应用B可通过ContentResolver类从内容提供者中获取或存入数据。(相当于在应用外包了一层壳)适用于多应用程序间共享数据的场景。例如，访问通讯录数据，将其存储在一个内容提供者中。优点是：统一数据访问方式。
 
 使用Content Provider对外共享数据的步骤：
+> 1.继承ContentProvider类并根据需求重写相关方法（具体参见demo）
+> 2.在AndroidManifest.xml中使用<provider>对ContentProvider进行配置注册(内容提供者注册它自己就像网站注册域名),ContentProvider采用authoritie(原意授权,可理解为域名)作为唯一标识,方便其他应用能找到，示例如下
+```
+<application
+        android:icon="@drawable/ic_launcher"
+        android:label="@string/app_name" >
+        <!-- authorities属性命名建议:公司名.provider.SomeProvider-->
+        <provider android:name=".PersonProvider" android:authorities="com.bravestarr.provider.personprovider"/>
+         ...
+</application>
+```
+
+
+**[5]. 总结**
+
+1>    4大组件的注册
+
+4大基本组件都需要注册才能使用,每个Activity、service、Content Provider内容提供者都需要在AndroidManifest文件中进行配置AndroidManifest文件中未进行声明的activity、服务以及内容提供者将不为系统所见，从而也就不可用，而BroadcastReceive广播接收者的注册分静态注册（在AndroidManifest文件中进行配置）和通过代码动态创建并以调用Context.registerReceiver()的方式注册至系统。需要注意的是在AndroidManifest文件中进行配置的广播接收者会随系统的启动而一直处于活跃状态,只要接收到感兴趣的广播就会触发（即使程序未运行）
+
+AndroidManifest文件中进行注册格式如下：
+
+<activity>元素的name 属性指定了实现了这个activity 的Activity 的子类。icon 和label 属性指向了包含展示给用户的此activity 的图标和标签的资源文件。
+
+<service> 元素用于声明服务
+
+<receiver> 元素用于声明广播接收器
+
+<provider> 元素用于声明内容提供者
+
+2>   4大组件的激活
+
+• 容提供者的激活：当接收到ContentResolver 发出的请求后，内容提供者被激活。而其它三种组件──activity、服务和广播接收器被一种叫做intent 的异步消息所激活
+
+• Activity的激活通过传递一个Intent 对象至Context.startActivity()或Activity.startActivityForResult()以载入（或指定新工作给）一个activity。相应的activity 可以通过调用getIntent() 方法来查看激活它的intent。如果它期望它所启动的那个activity 返回一个结果，它会以调用startActivityForResult()来取代startActivity()。比如说，如果它启动了另外一个Activity 以使用户挑选一张照片，它也许想知道哪张照片被选中了。结果将会被封装在一个Intent 对象中，并传递给发出调用的activity 的onActivityResult() 方法。
+
+• 服务的激活可以通过传递一个Intent 对象至Context.startService()或Context.bindService()前者Android 调用服务的onStart()方法并将Intent 对象传递给它，后者Android 调用服务的onBind()方法将这个Intent 对象传递给它
+
+• 发送广播可以通过传递一个Intent 对象至给Context.sendBroadcast() 、
+
+Context.sendOrderedBroadcast()或Context.sendStickyBroadcast()Android 会调用所有对此广播有兴趣的广播接收器的onReceive()方法，将intent 传递给它们
+
+3>   四大组件的关闭
+
+内容提供者仅在响应ContentResolver 提出请求的时候激活。而一个广播接收器仅在响应广播信息的时候激活。所以，没有必要去显式的关闭这些组件。
+
+Activity关闭：可以通过调用它的finish()方法来关闭一个activity
+
+服务关闭：对于通过startService()方法启动的服务要调用Context.stopService()方法关闭服务，使用bindService()方法启动的服务要调用Contex.unbindService ()方法关闭服务
 
