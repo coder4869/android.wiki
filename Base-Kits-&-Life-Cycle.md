@@ -90,33 +90,28 @@ unregisterReceiver(receiver);
 
 **[5]. 总结**
 
-1>    4大组件的注册
+> 1. 四大组件的注册
 
-4大基本组件都需要注册才能使用,每个Activity、service、Content Provider内容提供者都需要在AndroidManifest文件中进行配置AndroidManifest文件中未进行声明的activity、服务以及内容提供者将不为系统所见，从而也就不可用，而BroadcastReceive广播接收者的注册分静态注册（在AndroidManifest文件中进行配置）和通过代码动态创建并以调用Context.registerReceiver()的方式注册至系统。需要注意的是在AndroidManifest文件中进行配置的广播接收者会随系统的启动而一直处于活跃状态,只要接收到感兴趣的广播就会触发（即使程序未运行）
+4大基本组件都需要注册才能使用，其中Activity、service、Content Provider必须在AndroidManifest.xml中配置，否则将因对系统不可见而不可用；BroadcastReceiver可通过AndroidManifest.xml和代码动态注册两种方式(注意区别)。
 
 AndroidManifest文件中进行注册格式如下：
-
-<activity>元素的name 属性指定了实现了这个activity 的Activity 的子类。icon 和label 属性指向了包含展示给用户的此activity 的图标和标签的资源文件。
-
+```
+<activity>元素的name属性指定Activity的实现子类。icon 和label 属性指向此activity的图标和标签等资源文件。
 <service> 元素用于声明服务
-
 <receiver> 元素用于声明广播接收器
-
 <provider> 元素用于声明内容提供者
-
-2>   4大组件的激活
+```
+> 2. 四大组件的激活
 
 • 容提供者的激活：当接收到ContentResolver 发出的请求后，内容提供者被激活。而其它三种组件──activity、服务和广播接收器被一种叫做intent 的异步消息所激活
 
-• Activity的激活通过传递一个Intent 对象至Context.startActivity()或Activity.startActivityForResult()以载入（或指定新工作给）一个activity。相应的activity 可以通过调用getIntent() 方法来查看激活它的intent。如果它期望它所启动的那个activity 返回一个结果，它会以调用startActivityForResult()来取代startActivity()。比如说，如果它启动了另外一个Activity 以使用户挑选一张照片，它也许想知道哪张照片被选中了。结果将会被封装在一个Intent 对象中，并传递给发出调用的activity 的onActivityResult() 方法。
+• Activity的激活通过传递一个Intent 对象至Context.startActivity()或Activity.startActivityForResult()以载入（或指定新工作给）一个activity。可用getIntent() 方法来查看激活activity的intent。要返回信息activity给intent，可用startActivityForResult()取代startActivity()。例如：A调用了B，在B选择照片并返回给A，可将结果封在一个Intent对象中，并传递给A的onActivityResult() 方法。其中A与B均为Activity。
 
-• 服务的激活可以通过传递一个Intent 对象至Context.startService()或Context.bindService()前者Android 调用服务的onStart()方法并将Intent 对象传递给它，后者Android 调用服务的onBind()方法将这个Intent 对象传递给它
+• 服务的激活可以通过传递一个Intent 对象至Context.startService()或Context.bindService()，前者Android 调用服务的onStart()方法并将Intent 对象传递给它，后者Android 调用服务的onBind()方法将这个Intent 对象传递给它
 
-• 发送广播可以通过传递一个Intent 对象至给Context.sendBroadcast() 、
+• 发送广播可以通过传递一个Intent 对象至给Context.sendBroadcast() 、Context.sendOrderedBroadcast()或Context.sendStickyBroadcast()，Android 会调用所有对此广播有兴趣的广播接收器的onReceive()方法，将intent 传递给它们
 
-Context.sendOrderedBroadcast()或Context.sendStickyBroadcast()Android 会调用所有对此广播有兴趣的广播接收器的onReceive()方法，将intent 传递给它们
-
-3>   四大组件的关闭
+> 3. 四大组件的关闭
 
 内容提供者仅在响应ContentResolver 提出请求的时候激活。而一个广播接收器仅在响应广播信息的时候激活。所以，没有必要去显式的关闭这些组件。
 
