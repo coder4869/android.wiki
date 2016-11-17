@@ -2,7 +2,7 @@ Welcome to the android wiki!
 
 本部分主要包含如下几项：
 
-1.[开发环境搭建] (https://github.com/coder4869/android/wiki/Dev-Env-Config)
+1.[开发环境搭建] (https://github.com/coder4869/android/wiki/Build-Dev-Env)
 
 2.[UI适配基本理论] (https://github.com/coder4869/android/wiki/UI-%E9%80%82%E9%85%8D)
 
