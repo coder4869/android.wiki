@@ -11,7 +11,7 @@
 
 ### 2.Android Studio工程导入Eclipse
 ```
-    Android Studio工程无法直接导入Eclipse。需要做一些转换，基本对应关系如下(Studio的Project模式下)：
+    Android Studio工程无法直接导入Eclipse。二者基本对应关系如下(Studio的Project模式)：
     * studio项目中app/src/main目录是Eclipse工程所需资料
     * studio项目的main/java    --> eclispe项目的src目录代码
     * studio项目的main/jniLibs --> eclispe项目的libs目录库
