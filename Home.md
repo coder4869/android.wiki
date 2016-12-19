@@ -9,3 +9,5 @@ Welcome to the android wiki!
 3.[四大基本组件(Activity, Service, Content Provider, BroadcastReceiver)及其生命周期介绍](https://github.com/coder4869/android/wiki/Base-Kits-&-Life-Cycle)
 
 4.[单元测试配置] (https://github.com/coder4869/android/wiki/Unit-Test)
+
+5.[Eclipse与Android Studio] (https://github.com/coder4869/android/wiki/Eclipse-And-AndroidStudio)
